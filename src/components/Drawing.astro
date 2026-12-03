@@ -10,49 +10,70 @@ const { title, kind, date } = Astro.props;
 ---
 
 <figure class="drawing">
-  <slot />
   <figcaption class="titleblock">
-    <div>{title}</div>
-    <div>{kind}</div>
-    <div class="code">{date}</div>
+    <div class="title">{title}</div>
+    <div class="meta">
+      <span>{kind}</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="code">{date}</span>
+    </div>
   </figcaption>
+  <div class="canvas">
+    <slot />
+  </div>
 </figure>
 
 <style>
   .drawing {
     margin: 0;
-    border: 1px solid var(--ink);
-    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(28, 27, 24, 0.04);
+  }
+  .titleblock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #efece6;
+    background: #fcfbf9;
+    font-size: 12px;
+  }
+  .title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-subtle);
+  }
+  .sep {
+    opacity: 0.6;
+  }
+  .code {
+    font-family: var(--mono);
+  }
+  .canvas {
+    padding: 12px;
+    background: var(--card);
   }
   .drawing :global(svg) {
     display: block;
     width: 100%;
     height: auto;
-  }
-  .titleblock {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    border-top: 1px solid var(--ink);
-    font-size: 12px;
-    letter-spacing: 0.32px;
-  }
-  .titleblock div {
-    padding: 8px 12px;
-    border-left: 1px solid var(--ink);
-  }
-  .titleblock div:first-child {
-    border-left: 0;
-    font-weight: 600;
-  }
-  .code {
-    font-family: var(--mono);
+    border-radius: 4px;
   }
   @media (max-width: 42rem) {
     .titleblock {
-      grid-template-columns: 1fr auto;
+      padding: 10px 14px;
     }
-    .titleblock div:last-child {
-      display: none;
+    .canvas {
+      padding: 8px;
     }
   }
 </style>

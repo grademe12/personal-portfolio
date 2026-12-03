@@ -17,7 +17,7 @@ const { Content } = await render(post);
 <Base title={title} description={description}>
   <article class="block">
     <div class="head">
-      <p class="back"><a href="/blog/">블로그 목록</a></p>
+      <p class="back"><a href="/blog/">← 블로그 목록</a></p>
       <time>{formatDate(date)}</time>
     </div>
     <div class="body">
@@ -31,23 +31,32 @@ const { Content } = await render(post);
 
 <style>
   .back {
-    margin: 6px 0 8px;
-    font-size: 14px;
+    margin: 4px 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .back a {
+    color: var(--ink-muted);
+  }
+  .back a:hover {
+    color: var(--ink);
   }
   time {
     font-family: var(--mono);
     font-size: 13px;
-    color: var(--ink-muted);
+    color: var(--ink-subtle);
   }
   h1 {
-    font-size: 42px;
-    font-weight: 300;
-    line-height: 1.2;
-    margin: 0 0 24px;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    margin: 0 0 28px;
+    color: var(--ink);
   }
   @media (max-width: 42rem) {
     h1 {
-      font-size: 30px;
+      font-size: 26px;
     }
   }
 </style>

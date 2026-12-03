@@ -16,37 +16,39 @@ const { projects } = Astro.props;
       const { title, summary, category, team, period, tools, metric, highlights } = project.data;
       return (
         <article class="item">
-          <div class="main">
+          <div class="metric-col">
             <p class="kind">
               <Cable category={category} />
-              {CATEGORIES[category]}, {team}
+              <span>{CATEGORIES[category]} · {team}</span>
             </p>
-            <h3>
-              <a href={`/projects/${project.id}/`}>{title}</a>
-            </h3>
-            <p class="summary">{summary}</p>
-            <p class="meta">
-              <span>{period}</span>
-              <span>{tools.join(', ')}</span>
-            </p>
-            <a class="more" href={`/projects/${project.id}/`}>
-              자세히 보기
-            </a>
-          </div>
-          <div class="side">
             {metric && (
               <div class="metric">
                 <span class="value">{metric.value}</span>
                 <span class="label">{metric.label}</span>
               </div>
             )}
+          </div>
+          <div class="main">
+            <div class="title-row">
+              <h3>
+                <a href={`/projects/${project.id}/`}>{title}</a>
+              </h3>
+              <span class="period">{period}</span>
+            </div>
+            <p class="summary">{summary}</p>
             {highlights.length > 0 && (
-              <ul>
+              <ul class="highlights">
                 {highlights.map((h) => (
                   <li>{h}</li>
                 ))}
               </ul>
             )}
+            <div class="foot-row">
+              <span class="tools">{tools.join(' · ')}</span>
+              <a class="more" href={`/projects/${project.id}/`}>
+                자세히 보기 <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </article>
       );
@@ -56,94 +58,138 @@ const { projects } = Astro.props;
 
 <style>
   .featured {
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--hairline);
   }
   .item {
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: 32px;
-    padding: 32px 0 40px;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px 36px;
+    padding: 32px 16px;
+    margin: 0 -16px;
     border-bottom: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    transition: background 160ms var(--ease);
+  }
+  .item:hover {
+    background: var(--surface-1);
   }
   .kind {
     display: flex;
     align-items: center;
     font-size: 12px;
-    letter-spacing: 0.32px;
+    color: var(--ink-subtle);
+    margin: 0 0 14px;
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+  }
+  .value {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .label {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
     color: var(--ink-muted);
-    margin: 0 0 12px;
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 12px;
   }
   h3 {
-    font-size: 32px;
-    font-weight: 300;
-    line-height: 1.25;
-    margin: 0 0 16px;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+    margin: 0;
   }
   h3 a {
     color: var(--ink);
   }
   h3 a:hover {
-    color: var(--blue);
+    color: var(--accent);
     text-decoration: none;
   }
-  .summary {
-    margin: 0 0 20px;
-    color: var(--ink-muted);
-    font-size: 16px;
-    line-height: 1.6;
-    max-width: 38rem;
-  }
-  .meta {
-    margin: 0 0 20px;
+  .period {
+    font-family: var(--mono);
     font-size: 12px;
-    letter-spacing: 0.32px;
+    color: var(--ink-subtle);
+    white-space: nowrap;
+  }
+  .summary {
+    margin: 0 0 16px;
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .highlights {
+    margin: 0 0 18px;
+    padding: 14px 16px 14px 32px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    line-height: 1.65;
     color: var(--ink-muted);
   }
-  .meta span {
-    display: block;
+  .highlights li + li {
+    margin-top: 5px;
+  }
+  .highlights li::marker {
+    color: var(--accent);
+  }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  .tools {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-subtle);
   }
   .more {
-    font-size: 14px;
-  }
-  .side {
-    background: var(--surface-1);
-    padding: 24px;
-    align-self: start;
-  }
-  .metric {
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 20px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--hairline);
-  }
-  .value {
-    font-size: 48px;
-    font-weight: 300;
-    line-height: 1;
-    color: var(--ink);
-  }
-  .label {
-    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 13px;
-    color: var(--ink-muted);
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
   }
-  ul {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  li + li {
-    margin-top: 6px;
+  .more:hover {
+    color: var(--accent-hover);
+    text-decoration: none;
   }
   @media (max-width: 52rem) {
     .item {
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 18px;
+      margin: 0;
+      padding: 28px 0;
+      border-radius: 0;
+    }
+    .item:hover {
+      background: transparent;
+    }
+    .value {
+      font-size: 32px;
     }
     h3 {
-      font-size: 26px;
+      font-size: 19px;
     }
   }
 </style>

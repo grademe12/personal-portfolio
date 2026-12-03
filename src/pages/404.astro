@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
     </div>
     <div class="body">
       <h1>페이지를 찾을 수 없어요.</h1>
-      <p><a href="/">홈으로 가기</a></p>
+      <p><a class="btn secondary" href="/">홈으로 가기</a></p>
     </div>
   </section>
 </Base>
@@ -17,12 +17,14 @@ import Base from '../layouts/Base.astro';
 <style>
   .code {
     font-family: var(--mono);
-    color: var(--ink-muted);
-    margin: 0;
+    font-size: 13px;
+    color: var(--ink-subtle);
+    margin: 6px 0 0;
   }
   h1 {
-    font-size: 42px;
-    font-weight: 300;
-    margin: 0 0 16px;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0 0 20px;
   }
 </style>
